@@ -11,7 +11,7 @@ else()
 
     find_path(GLOG_INCLUDE_DIR glog/logging.h
         HINTS ${PC_GLOG_INCLUDEDIR} ${PC_GLOG_INCLUDE_DIRS}
-        PATHS /usr/include /usr/local/include)
+        PATHS $ENV{CONDA_PREFIX}/include /usr/include /usr/local/include)
     
     find_library(GLOG_LIBRARY glog
         HINTS ${PC_GLOG_LIBDIR} ${PC_GLOG_LIBRARY_DIRS}

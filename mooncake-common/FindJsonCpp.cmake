@@ -11,7 +11,7 @@ else()
 
     find_path(JSONCPP_INCLUDE_DIR json/json.h
         HINTS ${PC_JSONCPP_INCLUDEDIR} ${PC_JSONCPP_INCLUDE_DIRS}
-        PATHS /usr/include /usr/include/jsoncpp /usr/local/include)
+        PATHS $ENV{CONDA_PREFIX}/include /usr/include /usr/include/jsoncpp /usr/local/include)
 
     find_library(JSONCPP_LIBRARY jsoncpp
         HINTS ${PC_JSONCPP_LIBDIR} ${PC_JSONCPP_LIBRARY_DIRS}

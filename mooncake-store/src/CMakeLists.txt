@@ -1,6 +1,8 @@
 # Find Python package
 add_subdirectory(cachelib_memory_allocator)
 
+find_package(Boost REQUIRED)
+
 set(MOONCAKE_STORE_SOURCES
     allocator.cpp
     master_service.cpp
@@ -43,6 +45,7 @@ endif()
 
 # The cache_allocator library
 include_directories(${Python3_INCLUDE_DIRS})
+include_directories(${Boost_INCLUDE_DIRS})
 add_library(mooncake_store ${MOONCAKE_STORE_SOURCES})
 # Note: transfer_engine is PRIVATE to avoid propagating its dependencies (e.g., vendor-specific hardware)
 # to targets that don't need it (e.g., mooncake_master).
@@ -53,6 +56,7 @@ target_link_libraries(mooncake_store
         ${ETCD_WRAPPER_LIB}
         glog::glog
         gflags::gflags
+        Boost::headers
         ${EXTRA_LIBS}
     PRIVATE
         transfer_engine
